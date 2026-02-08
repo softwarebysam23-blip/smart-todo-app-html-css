@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Pro</title>
+<link rel="icon" type="image/png" href="todologo.png">
+<style>
+/* ===== GLOBAL ===== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #1e3a8a);
+}
+
+/* ===== HEADER ===== */
+.Header{
+    width: 100%;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.Header-content{
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.todo-logo{
+    width: 40px;
+}
+
+.logo-text{
+    font-size: 18px;
+    font-weight: 600;
+    color: #c7d2fe;
+}
+
+/* Nav */
+.nav{
+    display: flex;
+    gap: 28px;
+}
+
+.nav-link{
+    text-decoration: none;
+    color: #c7d2fe;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #6366f1;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after{
+    width: 100%;
+}
+
+/* Contact Button */
+.contact-button{
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(79,70,229,0.5);
+}
+
+.contact-button:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(79,70,229,0.8);
+}
+
+/* ===== MAIN SECTION ===== */
+.main{
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+/* Login form */
+.login{
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-box{
+    background: linear-gradient(145deg, #020617, #0f172a);
+    width: 100%;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    color: white;
+}
+
+.login-box h2{
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-box label{
+    font-size: 14px;
+    color: #c7d2fe;
+}
+
+.login-box input{
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 18px;
+    border-radius: 8px;
+    border: none;
+    background: #020617;
+    color: white;
+    outline: none;
+}
+
+.login-box input:focus{
+    border: 1px solid #6366f1;
+}
+
+.login-box button{
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(79,70,229,0.5);
+}
+
+.login-box button:hover{
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(79,70,229,0.8);
+}
+
+/* Content center */
+.content-center{
+    flex: 1.5;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #c7d2fe;
+}
+
+.section-label{
+    font-size: 14px;
+    color: #93c5fd;
+}
+
+.section-title{
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.section-description{
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e0e7ff;
+}
+
+.button-group{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.result-button, .Graph-button{
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    color: white;
+}
+
+.result-button{
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+.result-button:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(79,70,229,0.5);
+}
+
+.Graph-button{
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+.Graph-button:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(79,70,229,0.5);
+}
+
+/* Content right images 2x2 grid */
+.content-right{
+    flex: 1;
+    min-width: 320px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    justify-items: center;
+}
+
+.content-right img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.content-right img:hover{
+    transform: scale(1.1) rotate(3deg);
+    filter: brightness(1.2);
+    box-shadow: 0 10px 25px rgba(79,70,229,0.6);
+}
+
+/* Media query for smaller screens */
+@media (max-width: 900px){
+    .main{
+        flex-direction: column;
+        align-items: center;
+    }
+    .content-center{
+        text-align: center;
+    }
+    .content-right{
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+    .button-group{
+        justify-content: center;
+    }
+}
+.context{
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #c7d2fe;   /* theme matching soft white-blue */
+    margin-top: 35px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.browser{
+    max-width: 900px;
+    margin: 20px auto 40px;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    background: linear-gradient(145deg, #020617, #0f172a);
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.browser img{
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    padding: 6px;
+    background: #020617;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.browser img:hover{
+    transform: scale(1.15);
+    box-shadow: 0 6px 18px rgba(99,102,241,0.6);
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="Header">
+    <header class="Header-content">
+        <a href="#" class="logo">
+            <img src="todologo.png" class="todo-logo">
+            <span class="logo-text">Do Pro</span>
+        </a>
+
+        <nav class="nav">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Features</a>
+            <a href="#" class="nav-link">Schedules</a>
+            <a href="#" class="nav-link">Edit</a>
+            <a href="#" class="nav-link">About</a>
+        </nav>
+
+        <a href="#" class="contact-button">Contact Us</a>
+    </header>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="main">
+    <!-- LOGIN FORM -->
+    <div class="login">
+        <form class="login-box">
+            <h2>Login</h2>
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email" required>
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- CONTENT CENTER -->
+    <div class="content-center">
+        <p class="section-label">Very Proud To Introduce</p>
+        <h1 class="section-title">Smart To-Do App</h1>
+        <p class="section-description">
+            Smart To-Do App is a simple and easy-to-use application that helps users plan, organize, and track their daily tasks. With this app, you can create a to-do list, mark tasks as completed, and manage your time better. This app improves productivity and makes daily work easier.
+        </p>
+        <div class="button-group">
+            <a href="#Start" class="result-button">Check Results</a>
+            <a href="#end" class="Graph-button">Check Graphs</a>
+        </div>
+    </div>
+
+    <!-- IMAGES 2X2 GRID -->
+    <div class="content-right">
+        <img src="breakfast.jpg" alt="breakfast">
+        <img src="7729_2bnm_220905.jpg" alt="using-laptop">
+        <img src="8529713.jpg" alt="exercise">
+        <img src="uebq_srum_230421.jpg" alt="student-img">
+    </div>
+</div>
+<div class="context">
+    <p>verified with these brands</p>
+</div>
+<div class="browser">
+    <img src="google.png" alt="google">
+    <img src="facebook.png" alt="facebook">
+    <img src="instagram.png" alt="instagram">
+    <img src="microsoft.png" alt="microsoft">
+    <img src="whatsapp.png" alt="whatsapp">
+    <img src="apple.jpg" alt="apple">
+</div>
+</body>
+</html>
